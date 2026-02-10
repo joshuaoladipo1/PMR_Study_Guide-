@@ -548,328 +548,570 @@ const LEVELS = [
     age: 13,
     label: "13",
     dot: "blue",
-    title: "PMR is just a truth game",
-    chips: ["Keep it simple", "Facts vs guesses", "One change only"],
+    title: "Seeing reality without lying to yourself",
+    chips: ["Facts only", "No guessing-as-truth", "One lever"],
     lesson: `
       <div class="sectionTitle">
-        <h2>Level 13: Explain it like I’m new</h2>
-        <span class="badge">No fancy words</span>
+        <h2>Level 13: Facts vs stories</h2>
+        <span class="badge">Foundation</span>
       </div>
 
-      <div class="muted">Goal: stop guessing and start testing.</div>
+      <div class="muted">
+        This level is about stopping accidental dishonesty. Most people don’t lie on purpose —
+        they blend facts with guesses and call it “analysis”. PMR starts by separating reality from interpretation.
+      </div>
+
       <div class="divider"></div>
 
       <div class="card2">
-        <div style="font-weight:900; margin-bottom:6px;">The whole method in one sentence</div>
-        <div class="small">Write what happened (facts), guess why (mechanism), then test one change next week.</div>
+        <div style="font-weight:900; margin-bottom:6px;">The whole method (kid-simple)</div>
+        <div class="small">
+          <b>Observation</b> = what happened (facts).<br/>
+          <b>Mechanism</b> = a guess about why (a force).<br/>
+          <b>Prediction</b> = what we should see next if the guess is right.<br/>
+          <b>Intervention</b> = one change you control.<br/>
+          <b>Metric</b> = the earliest signal that moves first.
+        </div>
       </div>
 
       <div class="divider"></div>
 
       <details open>
-        <summary>Rule #1: Observation is facts only</summary>
+        <summary>Rule #1: Observation is camera-proof</summary>
         <div class="content small">
-          Bad: “They weren’t serious.”<br/>
-          Good: “11 meetings booked. 2 progressed to stage 2.”<br/><br/>
-          If it’s not in evidence, you can’t call it a fact.
-        </div>
-      </details>
-
-      <details>
-        <summary>Rule #2: A mechanism is a “why” you can test</summary>
-        <div class="content small">
-          Mechanisms are not vibes. They’re simple forces like:
+          If a camera, transcript, or spreadsheet can’t verify it, it’s not an observation.
           <ul>
-            <li>no urgency</li>
-            <li>wrong person has no authority</li>
-            <li>internal approvals are slow</li>
-            <li>people avoid risk</li>
+            <li><b>Allowed:</b> numbers, quotes, events, time gaps, who did what</li>
+            <li><b>Not allowed:</b> intent, feelings, motivation, explanations</li>
           </ul>
+
+          <div class="callout warn" style="margin-top:10px;">
+            <div style="font-weight:900; margin-bottom:6px;">Cheating example</div>
+            <div class="small">
+              ❌ “They weren’t serious.” (mind-reading)<br/>
+              ✅ “They replied ‘sounds interesting’ but didn’t schedule a next step.” (behavior)
+            </div>
+          </div>
         </div>
       </details>
 
       <details>
-        <summary>Rule #3: One change at a time</summary>
+        <summary>Rule #2: Mechanism is not vibes</summary>
         <div class="content small">
-          If you change 3 things, you won’t know what worked. Pick one lever you control.
+          A mechanism is a simple force that could produce the pattern:
+          <ul>
+            <li>no urgency / no deadline</li>
+            <li>wrong person (can’t approve)</li>
+            <li>too many steps / slow approvals</li>
+            <li>risk avoidance (fear of blame)</li>
+          </ul>
+
+          You are not claiming certainty. You are making a testable guess.
         </div>
       </details>
 
-      <div class="callout warn">
-        <div style="font-weight:900; margin-bottom:6px;">Common fail</div>
-        <div class="small">Writing “because” in Observation. That’s cheating.</div>
+      <details>
+        <summary>Rule #3: One lever only</summary>
+        <div class="content small">
+          If you change three things, you learn nothing. Pick <b>one</b> change you control and test it.
+        </div>
+      </details>
+
+      <div class="callout">
+        <div style="font-weight:900; margin-bottom:6px;">Self-check (must pass)</div>
+        <ul class="small">
+          <li>My Observation has <b>zero</b> “because” and <b>zero</b> mind-reading.</li>
+          <li>A stranger could agree on the facts even if they disagree on the cause.</li>
+          <li>I wrote <b>one</b> mechanism, not five.</li>
+        </ul>
       </div>
     `,
     checklist: [
-      "I can write Observation with zero mind-reading.",
-      "I can describe one mechanism (not vibes).",
-      "I can write one test for next week."
+      "I can write Observation with only camera-proof facts.",
+      "I can write one plausible mechanism without blame or vibes.",
+      "I can propose one intervention (single lever)."
     ]
   },
+
   {
     age: 17,
     label: "17",
     dot: "teal",
-    title: "You’re building a tiny prediction machine",
+    title: "Make your thinking failable",
     chips: ["Falsifiable", "Leading indicators", "Behavior > words"],
     lesson: `
       <div class="sectionTitle">
-        <h2>Level 17: Make it measurable</h2>
-        <span class="badge">Stop being vague</span>
+        <h2>Level 17: Stop being vague</h2>
+        <span class="badge">Falsifiable</span>
       </div>
 
-      <div class="muted">Goal: turn your model into something that can be wrong.</div>
+      <div class="muted">
+        This level is about forcing your brain to risk being wrong. Vague statements feel safe.
+        PMR demands specificity so reality can punch you in the face quickly.
+      </div>
+
       <div class="divider"></div>
 
       <div class="card2">
-        <div style="font-weight:900; margin-bottom:6px;">Prediction formula</div>
-        <div class="small mono">In [timeframe], [metric] will be [number/threshold] under [condition].</div>
-        <div class="small" style="margin-top:8px;">
-          Example: “Next week, stage-2 progression will be &lt; 25% when no external deadline is named.”
+        <div style="font-weight:900; margin-bottom:6px;">Prediction is the center</div>
+        <div class="small">
+          If your prediction can’t fail clearly, you’re not predicting — you’re performing.
+          <div class="divider"></div>
+          <b>Bad:</b> “Conversion should improve.”<br/>
+          <b>Why it’s bad:</b> no number, no timeframe, no measurable event.
         </div>
       </div>
 
       <div class="divider"></div>
 
       <details open>
-        <summary>Leading metric vs lagging metric</summary>
+        <summary>The prediction formula (use this)</summary>
         <div class="content small">
-          Lagging metrics (bad for learning fast): revenue, ARR, closed deals this quarter.<br/>
-          Leading metrics (good): response latency, stage movement within 7 days, stakeholder introduced by call #2.
+          A prediction must include:
+          <ol>
+            <li><b>Timeframe</b> (when)</li>
+            <li><b>Number/threshold</b> (how much)</li>
+            <li><b>Measurable event</b> (what exactly)</li>
+          </ol>
+
+          <div class="card2" style="margin-top:10px;">
+            <div style="font-weight:900; margin-bottom:6px;">Template</div>
+            <div class="small mono">In [timeframe], [metric] will be [number] under [condition].</div>
+          </div>
+
+          <div class="small" style="margin-top:10px;">
+            Example: “Within 7 days, stage-2 progression will be &lt; 25% when no external deadline is named.”
+          </div>
+        </div>
+      </details>
+
+      <details>
+        <summary>Leading vs lagging metrics</summary>
+        <div class="content small">
+          <b>Lagging</b> means you learn too late (revenue, ARR, quarterly bookings).<br/>
+          <b>Leading</b> means you can adjust next week:
+          <ul>
+            <li>response latency after recap email</li>
+            <li>stage movement within 7 days</li>
+            <li>stakeholder introduced by call #2</li>
+            <li>time-to-approval (internal latency)</li>
+          </ul>
         </div>
       </details>
 
       <details>
         <summary>Behavior beats words</summary>
         <div class="content small">
-          People lie with words. They tell the truth with actions:
+          Words are cheap. Behavior costs something.
+          Trust:
           <ul>
-            <li>Do they schedule a next step on the calendar?</li>
-            <li>Do they introduce stakeholders?</li>
-            <li>Do they reply fast?</li>
+            <li>calendar-bound next steps</li>
+            <li>introductions to stakeholders</li>
+            <li>speed (reply / scheduling / escalation)</li>
+          </ul>
+          Ignore:
+          <ul>
+            <li>praise, enthusiasm, “love this”</li>
+            <li>polite interest with no movement</li>
           </ul>
         </div>
       </details>
 
+      <div class="callout warn">
+        <div style="font-weight:900; margin-bottom:6px;">Hard truth</div>
+        <div class="small">
+          If two people can’t agree whether your prediction succeeded, it wasn’t a prediction.
+        </div>
+      </div>
+
       <div class="callout">
-        <div style="font-weight:900; margin-bottom:6px;">Your job</div>
-        <div class="small">Stop writing stories. Write tests.</div>
+        <div style="font-weight:900; margin-bottom:6px;">Self-check (must pass)</div>
+        <ul class="small">
+          <li>My prediction contains <b>timeframe + number + event</b>.</li>
+          <li>My metric updates <b>before</b> the final outcome.</li>
+          <li>I used behavior signals, not vibes.</li>
+        </ul>
       </div>
     `,
     checklist: [
-      "My prediction includes a number + timeframe + measurable event.",
-      "My metric is leading (not revenue).",
-      "I use behavior signals, not vibes."
+      "My prediction has timeframe + number + measurable event.",
+      "My metric is leading (not revenue/ARR).",
+      "I can clearly say what would prove me wrong next week."
     ]
   },
+
   {
     age: 19,
     label: "19",
     dot: "purple",
-    title: "Mechanisms come from incentives + constraints",
-    chips: ["Incentives", "Constraints", "Authority", "Latency"],
+    title: "Mechanisms, not stories",
+    chips: ["Incentives", "Constraints", "Authority", "Latency", "Risk"],
     lesson: `
       <div class="sectionTitle">
-        <h2>Level 19: Mechanism discipline</h2>
-        <span class="badge">No “they’re flaky”</span>
+        <h2>Level 19: Structural thinking</h2>
+        <span class="badge">Mechanism discipline</span>
       </div>
 
-      <div class="muted">Goal: replace emotion-words with structural forces.</div>
+      <div class="muted">
+        This level is about replacing blame and emotion-words with real causal forces.
+        Most “analysis” is just feelings wearing business language.
+      </div>
+
       <div class="divider"></div>
+
+      <details open>
+        <summary>What a mechanism really is (and isn’t)</summary>
+        <div class="content small">
+          A mechanism is a force that shapes behavior in a predictable direction.
+          If you swapped the people and the pattern stayed similar, you probably found a real mechanism.
+          <div class="divider"></div>
+          <b>Not a mechanism:</b> “They’re lazy.” “They don’t care.” “They’re flaky.”<br/>
+          <b>A mechanism:</b> “No urgency, so curiosity doesn’t convert to action.”<br/>
+          <b>A mechanism:</b> “Champion lacks budget authority, so ‘yes’ becomes delay.”
+        </div>
+      </details>
+
+      <details>
+        <summary>Mechanism buckets (default to these)</summary>
+        <div class="content small">
+          Use these before inventing new explanations:
+          <ul>
+            <li><b>Incentives:</b> rewarded behavior repeats (quota/comp/praise)</li>
+            <li><b>Constraints:</b> bottlenecks cap throughput (capacity limits)</li>
+            <li><b>Authority:</b> “yes” without power becomes stalling</li>
+            <li><b>Risk:</b> fear of blame slows decisions</li>
+            <li><b>Latency:</b> internal delay kills external momentum</li>
+            <li><b>Information asymmetry:</b> someone lacks or hides critical info</li>
+          </ul>
+        </div>
+      </details>
 
       <div class="card2">
-        <div style="font-weight:900; margin-bottom:6px;">Mechanism buckets (use these)</div>
-        <ul>
-          <li><b>Incentives:</b> people optimize for what they’re rewarded for</li>
-          <li><b>Constraints:</b> a bottleneck caps throughput</li>
-          <li><b>Authority:</b> the “yes” person isn’t in the room</li>
-          <li><b>Risk:</b> fear of blame makes decisions stall</li>
-          <li><b>Latency:</b> internal delays kill external momentum</li>
-          <li><b>Info asymmetry:</b> someone has missing/hidden info</li>
-        </ul>
+        <div style="font-weight:900; margin-bottom:6px;">Same evidence, two explanations</div>
+        <div class="small">
+          <b>Evidence:</b> polite replies, low progression<br/><br/>
+          <b>Bad story:</b> “They’re tire-kickers.”<br/>
+          ❌ Mind-reading, not testable, leads to spam and cope.<br/><br/>
+          <b>Good mechanism:</b> “No forcing function, so interest stays informational.”<br/>
+          ✅ Predicts behavior, suggests a test, explains the pattern.
+        </div>
       </div>
 
       <div class="divider"></div>
 
-      <details open>
-        <summary>Good mechanism vs bad mechanism</summary>
+      <details>
+        <summary>The model statement must include an escape hatch (“unless”)</summary>
         <div class="content small">
-          Bad: “Prospects don’t care.” (mind-reading)<br/>
-          Good: “No forcing function, so curiosity doesn’t convert to action.”<br/><br/>
-          Bad: “AE follow-up sucks.” (blame)<br/>
-          Good: “Deals are single-threaded; no economic buyer; ‘yes’ can’t approve.”
+          Reality has exceptions. “Unless Z” forces you to name them instead of pretending you’re certain.
+          <div class="divider"></div>
+          <div class="small mono">X happens because Y, unless Z.</div>
+          <div class="small" style="margin-top:8px;">
+            Example: “Deals stall because the champion lacks budget authority, unless finance joins early and confirms budget ownership.”
+          </div>
         </div>
       </details>
 
       <details>
-        <summary>Model statement must include an escape hatch (unless Z)</summary>
+        <summary>Common mechanism mistakes</summary>
         <div class="content small">
-          Reality has exceptions. “Unless Z” makes you specify the exception instead of pretending you’re certain.
-        </div>
-      </details>
-
-      <div class="callout warn">
-        <div style="font-weight:900; margin-bottom:6px;">If you can’t name the constraint…</div>
-        <div class="small">…you’ll do more activity and stay stuck.</div>
-      </div>
-    `,
-    checklist: [
-      "My mechanism names incentives/constraints/authority/risk/latency.",
-      "My model statement includes 'unless'.",
-      "I don’t blame people when the system explains it."
-    ]
-  },
-  {
-    age: 23,
-    label: "23",
-    dot: "blue",
-    title: "Think in systems, not tasks",
-    chips: ["Bottlenecks", "Feedback loops", "Single-threading"],
-    lesson: `
-      <div class="sectionTitle">
-        <h2>Level 23: Systems thinking</h2>
-        <span class="badge">Diagnose, don’t cope</span>
-      </div>
-
-      <div class="muted">Goal: stop treating every failure as a one-off. Find the repeating machine.</div>
-      <div class="divider"></div>
-
-      <details open>
-        <summary>Most problems are bottlenecks</summary>
-        <div class="content small">
-          Example: Doubling SDRs but revenue stays flat.<br/>
-          That usually means AE capacity or approvals are the constraint, not “SDRs need training”.
-        </div>
-      </details>
-
-      <details>
-        <summary>Single-threading is a silent killer</summary>
-        <div class="content small">
-          One enthusiastic champion is not a deal. If the economic buyer never shows up, the deal dies later.
-        </div>
-      </details>
-
-      <details>
-        <summary>Feedback loops</summary>
-        <div class="content small">
-          If you only look at lagging results, you react too late. Leading indicators create fast feedback, so you correct sooner.
+          <ul>
+            <li><b>Blame disguised as analysis:</b> “AE follow-up sucks.”</li>
+            <li><b>Emotion words:</b> serious, excited, scared, lazy.</li>
+            <li><b>Overfitting:</b> too many causes at once.</li>
+            <li><b>Solution-first:</b> jumping to fixes before naming the force.</li>
+          </ul>
+          If it sounds like a performance review, it’s probably not a mechanism.
         </div>
       </details>
 
       <div class="callout">
-        <div style="font-weight:900; margin-bottom:6px;">Operator move</div>
-        <div class="small">Design your intervention to hit the bottleneck, not the surface symptom.</div>
+        <div style="font-weight:900; margin-bottom:6px;">Self-check questions</div>
+        <ul class="small">
+          <li>If this mechanism were false, what would I expect to see instead?</li>
+          <li>What behavior should change first if I intervene?</li>
+          <li>Who benefits from the current outcome (even accidentally)?</li>
+          <li>What is being optimized for — intentionally or not?</li>
+        </ul>
       </div>
     `,
     checklist: [
-      "I can name the likely bottleneck.",
-      "My intervention targets the bottleneck.",
-      "My metric detects movement early."
+      "My mechanism would still hold if the people were swapped.",
+      "My model includes 'unless' (exception condition).",
+      "I can point to what evidence would contradict my mechanism."
     ]
   },
+
+  {
+    age: 23,
+    label: "23",
+    dot: "blue",
+    title: "Systems: bottlenecks and flow",
+    chips: ["Bottlenecks", "Single-threading", "Feedback loops"],
+    lesson: `
+      <div class="sectionTitle">
+        <h2>Level 23: See the machine</h2>
+        <span class="badge">Systems thinking</span>
+      </div>
+
+      <div class="muted">
+        This level is about identifying the repeating machine that generates the outcome.
+        If a problem repeats, it’s not random — it’s a system.
+      </div>
+
+      <div class="divider"></div>
+
+      <details open>
+        <summary>Bottlenecks dominate outcomes</summary>
+        <div class="content small">
+          Output is capped by the slowest step. Adding effort upstream won’t help if downstream is constrained.
+          <div class="divider"></div>
+          Example pattern:
+          <ul>
+            <li>SDR headcount doubles</li>
+            <li>pipeline volume doubles</li>
+            <li>revenue stays flat</li>
+          </ul>
+          Likely mechanism: AE capacity, approvals, or onboarding is the constraint — not “SDR skill”.
+        </div>
+      </details>
+
+      <details>
+        <summary>Single-threading: the “friendly dead deal” pattern</summary>
+        <div class="content small">
+          One champion is not a deal. If the economic buyer never shows up:
+          <ul>
+            <li>early calls feel great</li>
+            <li>later calls become transactional</li>
+            <li>then “internal discussion” → stall</li>
+          </ul>
+          This is predictable. It’s not mystery.
+        </div>
+      </details>
+
+      <details>
+        <summary>Feedback loops: why teams learn slowly</summary>
+        <div class="content small">
+          If you only track lagging outcomes, you correct too late. Leading indicators tighten the feedback loop
+          so you can adjust next week, not next quarter.
+        </div>
+      </details>
+
+      <div class="card2">
+        <div style="font-weight:900; margin-bottom:6px;">How to diagnose a bottleneck (fast)</div>
+        <ul class="small">
+          <li>Where does work pile up or wait in a queue?</li>
+          <li>Which step has the longest delay (latency)?</li>
+          <li>If you removed one step, what would speed up first?</li>
+          <li>Which team claims “we hit our SLA” while the end-to-end cycle worsens? (local optimization)</li>
+        </ul>
+      </div>
+
+      <div class="callout warn">
+        <div style="font-weight:900; margin-bottom:6px;">Common trap</div>
+        <div class="small">
+          “Do more activity” is what people say when they can’t name the constraint.
+        </div>
+      </div>
+
+      <div class="callout">
+        <div style="font-weight:900; margin-bottom:6px;">Self-check (systems standard)</div>
+        <ul class="small">
+          <li>I named the constraint/bottleneck explicitly.</li>
+          <li>My intervention targets the bottleneck (not the symptom).</li>
+          <li>My metric detects movement early in the bottleneck step.</li>
+        </ul>
+      </div>
+    `,
+    checklist: [
+      "I can identify the likely bottleneck from evidence patterns.",
+      "My intervention targets flow/latency/constraint directly.",
+      "My metric is tied to the constrained step (not the outcome)."
+    ]
+  },
+
   {
     age: 29,
     label: "29",
     dot: "teal",
-    title: "Signal vs noise, and the cost of wrong models",
-    chips: ["Confounds", "Segmentation", "Cohorts", "Narratives"],
+    title: "Data logic: avoid fake conclusions",
+    chips: ["Cohorts", "Segmentation", "Confounds", "Denominator traps"],
     lesson: `
       <div class="sectionTitle">
-        <h2>Level 29: Data logic</h2>
-        <span class="badge">Stop getting lied to</span>
+        <h2>Level 29: Don’t get lied to by dashboards</h2>
+        <span class="badge">Data discipline</span>
       </div>
 
-      <div class="muted">Goal: avoid fake conclusions that feel smart.</div>
+      <div class="muted">
+        This level is about avoiding conclusions that feel smart but are wrong.
+        Most dashboards “lie” by hiding heterogeneity: different sources, segments, and cohorts mixed together.
+      </div>
+
       <div class="divider"></div>
 
       <details open>
-        <summary>Aggregation hides truth</summary>
+        <summary>Averages hide rot</summary>
         <div class="content small">
-          “Overall conversion is fine” can hide that one channel is rotting.<br/>
-          Fix: segment by source / persona / cohort. Compare like with like.
+          “Average is stable” can be true while the system gets worse:
+          <ul>
+            <li>top deals get faster</li>
+            <li>bottom deals get slower</li>
+            <li>mix shifts hide decay</li>
+          </ul>
+          Fix: look at <b>medians</b>, <b>percentiles</b>, and segment by channel/persona/source/cohort.
         </div>
       </details>
 
       <details>
-        <summary>Correlation ≠ causation</summary>
+        <summary>Correlation ≠ causation (selection effects)</summary>
         <div class="content small">
-          “Deals with more touches close more” often means: good deals create more engagement.<br/>
-          Fix: control for deal quality, or run an intervention that changes touches.
+          “Deals with more calls close more” often means:
+          <b>high-intent deals cause more engagement</b>, not the other way around.
+          <div class="divider"></div>
+          Fix options:
+          <ul>
+            <li>control for deal quality</li>
+            <li>segment by intent signals</li>
+            <li>run a controlled intervention that changes touches</li>
+          </ul>
         </div>
       </details>
 
       <details>
-        <summary>Beware narrative substitution</summary>
+        <summary>Denominator games (false improvement)</summary>
         <div class="content small">
-          When truth is uncomfortable, teams invent stories (“seasonality”) instead of testing.
+          Conversion can improve because volume collapsed.
+          A ratio can look better while absolute throughput gets worse.
+          <div class="divider"></div>
+          Always check:
+          <ul>
+            <li>numerator and denominator separately</li>
+            <li>absolute counts (how many progressed?)</li>
+            <li>pipeline coverage over time</li>
+          </ul>
         </div>
       </details>
 
-      <div class="callout warn">
+      <details>
+        <summary>Narrative substitution</summary>
+        <div class="content small">
+          When truth is uncomfortable, teams invent stories: “seasonality”, “market conditions”.
+          If it can’t be tested, it’s not an explanation — it’s emotional protection.
+        </div>
+      </details>
+
+      <div class="card2">
         <div style="font-weight:900; margin-bottom:6px;">Adult standard</div>
-        <div class="small">If you can’t specify what evidence would prove you wrong, you’re not doing PMR.</div>
+        <div class="small">
+          If you can’t specify what evidence would prove you wrong, you’re not doing PMR. You’re doing storytelling.
+        </div>
+      </div>
+
+      <div class="callout">
+        <div style="font-weight:900; margin-bottom:6px;">Self-check (data standard)</div>
+        <ul class="small">
+          <li>I checked segmentation/cohorts instead of trusting the average.</li>
+          <li>I asked what changed in the denominator.</li>
+          <li>I considered confounds/selection effects before claiming causality.</li>
+        </ul>
       </div>
     `,
     checklist: [
-      "I segment/cohort instead of trusting averages.",
-      "I avoid confounds and selection effects.",
-      "I challenge narratives with tests."
+      "I segment/cohort instead of trusting aggregates.",
+      "I avoid confounds before claiming causality.",
+      "I track absolute throughput, not only ratios."
     ]
   },
+
   {
     age: 43,
     label: "43",
     dot: "purple",
-    title: "Judgment: models are assets; bad models are liabilities",
-    chips: ["Second-order effects", "Incentive design", "Capital allocation mindset"],
+    title: "Judgment, incentives, and second-order effects",
+    chips: ["Second-order", "Incentive design", "Models as assets"],
     lesson: `
       <div class="sectionTitle">
-        <h2>Level 43: Judgment and leverage</h2>
-        <span class="badge">Owner brain</span>
+        <h2>Level 43: Owner-grade judgment</h2>
+        <span class="badge">Leverage</span>
       </div>
 
-      <div class="muted">Goal: use PMR to make decisions that scale and survive politics.</div>
+      <div class="muted">
+        This level is about decisions that scale and survive politics. You stop optimizing for clever answers
+        and start optimizing systems. The point is not being “right” — it’s building repeatable judgment.
+      </div>
+
       <div class="divider"></div>
 
       <details open>
         <summary>Second-order thinking</summary>
         <div class="content small">
-          Changing a metric changes behavior. Behavior changes the system. The system changes results.<br/>
-          Example: paying for “meetings booked” creates garbage pipeline at month-end.
+          Metrics change behavior. Behavior changes the system. The system changes outcomes.
+          If you miss this, you will “fix” things and make them worse.
+          <div class="divider"></div>
+          Example:
+          <ul>
+            <li>Pay SDRs for <b>meetings booked</b></li>
+            <li>→ end-of-month garbage pipeline</li>
+            <li>→ AE time wasted</li>
+            <li>→ revenue flat or down</li>
+          </ul>
+          The result is rational under the incentive.
         </div>
       </details>
 
       <details>
         <summary>Incentives beat intentions</summary>
         <div class="content small">
-          Don’t blame people for doing what the system rewards. Fix the reward function or add quality gates.
+          Don’t argue with people. Change the reward function or add quality gates.
+          If the system rewards a behavior, that behavior will dominate no matter what the training says.
         </div>
       </details>
 
       <details>
-        <summary>Models compound</summary>
+        <summary>Models compound (assets vs liabilities)</summary>
         <div class="content small">
-          A tested model is portable. It travels across jobs, teams, and markets. Untested beliefs are expensive delusions.
+          A tested model is portable — it transfers across teams and markets.
+          Untested beliefs are expensive delusions that create politics and wasted work.
         </div>
       </details>
 
-      <div class="callout">
-        <div style="font-weight:900; margin-bottom:6px;">The standard</div>
-        <div class="small">You don’t “have opinions.” You have models with predictions, interventions, and review.</div>
+      <div class="card2">
+        <div style="font-weight:900; margin-bottom:6px;">The real standard</div>
+        <div class="small">
+          You don’t “have opinions”. You have:
+          <ul>
+            <li>a model</li>
+            <li>a prediction</li>
+            <li>an intervention</li>
+            <li>a review</li>
+          </ul>
+          Everything else is noise.
+        </div>
       </div>
 
       <div class="callout bad">
-        <div style="font-weight:900; margin-bottom:6px;">If you skip the review…</div>
-        <div class="small">…you’re collecting trivia, not building judgment.</div>
+        <div style="font-weight:900; margin-bottom:6px;">Brutal truth</div>
+        <div class="small">
+          If you skip the review step, you’re collecting trivia — not building judgment.
+        </div>
+      </div>
+
+      <div class="callout">
+        <div style="font-weight:900; margin-bottom:6px;">Self-check (owner standard)</div>
+        <ul class="small">
+          <li>I anticipate second-order effects of incentives and metrics.</li>
+          <li>I propose system changes with facts, not blame.</li>
+          <li>I treat models as assets: build → test → kill/refine → repeat.</li>
+        </ul>
       </div>
     `,
     checklist: [
-      "I anticipate second-order effects of incentives.",
-      "I design tests that survive politics (facts, not blame).",
-      "I treat models as assets: build, test, kill, refine."
+      "I consider second-order effects before changing metrics/process.",
+      "I can redesign incentives/constraints instead of blaming people.",
+      "I treat PMR as a loop (model → test → review), not a writeup."
     ]
   }
 ];
+
 
 /* -----------------------------
    Practice evidence bank
