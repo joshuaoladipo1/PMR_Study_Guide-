@@ -1,0 +1,1352 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>PMR Study Guide</title>
+
+  <style>
+    :root{
+      --bg0:#04070b;
+      --bg1:#070c12;
+      --panel: rgba(18, 24, 34, 0.62);
+      --panel2: rgba(10, 14, 20, 0.75);
+      --stroke: rgba(255,255,255,0.10);
+      --stroke2: rgba(255,255,255,0.06);
+      --text: rgba(236,240,246,0.92);
+      --muted: rgba(170,182,198,0.78);
+
+      --teal:#20e3c2;
+      --teal2:#0aa38a;
+      --purple:#7b61ff;
+      --blue:#5aa9ff;
+
+      --shadow: 0 18px 50px rgba(0,0,0,.45);
+    }
+
+    *{ box-sizing:border-box; }
+    html, body { height:100%; }
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial;
+      color: var(--text);
+      background:
+        radial-gradient(1200px 800px at 70% 20%, rgba(123,97,255,.22), transparent 60%),
+        radial-gradient(900px 700px at 25% 35%, rgba(32,227,194,.18), transparent 60%),
+        radial-gradient(900px 700px at 70% 75%, rgba(90,169,255,.14), transparent 60%),
+        linear-gradient(180deg, var(--bg0), var(--bg1) 40%, #03060a);
+      overflow-x:hidden;
+    }
+
+    .bg-word{
+      position:fixed;
+      inset:auto auto 16% -10%;
+      font-weight:900;
+      letter-spacing:-2px;
+      font-size:min(22vw, 260px);
+      color: rgba(255,255,255,0.05);
+      user-select:none;
+      pointer-events:none;
+      white-space:nowrap;
+      filter: blur(.2px);
+      z-index:0;
+    }
+
+    header{
+      position:sticky;
+      top:0;
+      z-index:20;
+      padding:14px 16px;
+      border-bottom:1px solid var(--stroke2);
+      background: linear-gradient(180deg, rgba(6,9,14,.92), rgba(6,9,14,.55));
+      backdrop-filter: blur(14px);
+    }
+    header .wrap{
+      max-width:1150px;
+      margin:0 auto;
+      display:flex;
+      gap:12px;
+      align-items:center;
+      justify-content:space-between;
+      flex-wrap:wrap;
+    }
+    h1{ margin:0; font-size:13px; font-weight:800; letter-spacing:.2px; color: rgba(236,240,246,.90); }
+    .sub{ font-size:12px; color: var(--muted); }
+    .pill{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:8px 10px;
+      border-radius:999px;
+      border:1px solid var(--stroke2);
+      background: rgba(10,14,20,.55);
+      color: rgba(236,240,246,.86);
+      font-size:12px;
+      white-space:nowrap;
+    }
+    .dot{ width:10px; height:10px; border-radius:999px; background: rgba(255,255,255,.18); border:1px solid var(--stroke2); }
+    .dot.teal{ background: rgba(32,227,194,.25); border-color: rgba(32,227,194,.35); }
+    .dot.purple{ background: rgba(123,97,255,.25); border-color: rgba(123,97,255,.35); }
+    .dot.blue{ background: rgba(90,169,255,.25); border-color: rgba(90,169,255,.35); }
+
+    main{
+      max-width:1150px;
+      margin:0 auto;
+      padding:16px 16px 92px;
+      position:relative;
+      z-index:1;
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns: 370px 1fr;
+      gap:16px;
+      align-items:start;
+    }
+    @media (max-width: 980px){
+      .grid{ grid-template-columns:1fr; }
+      header .wrap{ gap:10px; }
+    }
+
+    .card{
+      background: var(--panel);
+      border: 1px solid var(--stroke2);
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+      padding:14px;
+      backdrop-filter: blur(18px);
+    }
+    .card2{
+      background: rgba(10,14,20,.58);
+      border: 1px solid var(--stroke2);
+      border-radius: 16px;
+      padding: 12px;
+    }
+
+    .row{ display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+    .col{ display:flex; flex-direction:column; gap:10px; }
+
+    select, button, input, textarea{
+      border-radius: 14px;
+      border: 1px solid var(--stroke2);
+      background: rgba(10,14,20,.72);
+      color: var(--text);
+      padding: 10px 12px;
+      font-size: 14px;
+      outline:none;
+    }
+    textarea{ width:100%; min-height:88px; resize:vertical; line-height:1.35; }
+
+    button{ cursor:pointer; }
+    button:hover{ filter: brightness(1.06); }
+    button:disabled{ opacity:.55; cursor:not-allowed; }
+
+    button.primary{
+      background: linear-gradient(180deg, rgba(90,169,255,.22), rgba(90,169,255,.10));
+      border-color: rgba(90,169,255,.30);
+    }
+    button.ghost{
+      background: rgba(10,14,20,.40);
+      border-color: var(--stroke2);
+      color: rgba(236,240,246,.82);
+    }
+    button.teal{
+      background: linear-gradient(180deg, rgba(32,227,194,.20), rgba(32,227,194,.08));
+      border-color: rgba(32,227,194,.30);
+    }
+    button.purple{
+      background: linear-gradient(180deg, rgba(123,97,255,.22), rgba(123,97,255,.10));
+      border-color: rgba(123,97,255,.30);
+    }
+    button.danger{
+      background: linear-gradient(180deg, rgba(255,92,92,.18), rgba(255,92,92,.08));
+      border-color: rgba(255,92,92,.28);
+    }
+
+    .muted{ color: var(--muted); font-size:12px; line-height:1.45; }
+    .small{ font-size:12px; color: rgba(236,240,246,.84); line-height:1.5; }
+    .mono{ font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace; }
+
+    .divider{ height:1px; background: var(--stroke2); margin:12px 0; }
+
+    .chips{ display:flex; gap:8px; flex-wrap:wrap; margin-top:10px; }
+    .chip{
+      font-size:12px;
+      padding:6px 10px;
+      border-radius:999px;
+      background: rgba(10,14,20,.55);
+      border: 1px solid var(--stroke2);
+      color: rgba(170,182,198,.9);
+    }
+    .chip.ok{ border-color: rgba(32,227,194,.35); color: rgba(145,255,234,.92); }
+    .chip.warn{ border-color: rgba(255,204,0,.25); color: rgba(255,230,150,.92); }
+    .chip.bad{ border-color: rgba(255,92,92,.25); color: rgba(255,170,170,.92); }
+    .chip.ai{ border-color: rgba(123,97,255,.28); color: rgba(210,200,255,.92); }
+
+    .tabbar{
+      display:flex;
+      gap:8px;
+      flex-wrap:wrap;
+    }
+    .tab{
+      padding:9px 12px;
+      border-radius: 999px;
+      border:1px solid var(--stroke2);
+      background: rgba(10,14,20,.50);
+      color: rgba(236,240,246,.86);
+      font-size:12px;
+      cursor:pointer;
+      user-select:none;
+    }
+    .tab.active{
+      border-color: rgba(90,169,255,.35);
+      background: rgba(90,169,255,.10);
+      box-shadow: 0 0 0 1px rgba(90,169,255,.12) inset;
+    }
+
+    .sectionTitle{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+      margin:0 0 6px;
+    }
+    .sectionTitle h2{ margin:0; font-size:14px; letter-spacing:.2px; }
+    .badge{
+      font-size:12px;
+      padding:7px 10px;
+      border-radius:999px;
+      border:1px solid var(--stroke2);
+      background: rgba(10,14,20,.55);
+      color: rgba(236,240,246,.82);
+      white-space:nowrap;
+    }
+
+    details{
+      border:1px solid var(--stroke2);
+      background: rgba(10,14,20,.45);
+      border-radius: 16px;
+      padding: 10px 12px;
+    }
+    details summary{
+      cursor:pointer;
+      font-weight:800;
+      font-size:13px;
+      color: rgba(236,240,246,.88);
+      outline:none;
+      list-style:none;
+    }
+    details summary::-webkit-details-marker{ display:none; }
+    details .content{ padding-top:10px; }
+    ul{ margin:8px 0 0 18px; padding:0; }
+    li{ margin:6px 0; color: rgba(236,240,246,.88); font-size:13px; line-height:1.45; }
+
+    .callout{
+      border:1px solid rgba(32,227,194,.22);
+      background: rgba(32,227,194,.06);
+      border-radius: 16px;
+      padding: 12px;
+      margin-top:10px;
+    }
+    .callout.warn{
+      border-color: rgba(255,204,0,.22);
+      background: rgba(255,204,0,.06);
+    }
+    .callout.bad{
+      border-color: rgba(255,92,92,.22);
+      background: rgba(255,92,92,.06);
+    }
+
+    .kbd{
+      font-size:12px;
+      padding:2px 7px;
+      border-radius:10px;
+      border:1px solid var(--stroke2);
+      background: rgba(10,14,20,.72);
+      color: rgba(236,240,246,.86);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    .quizGrid{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:12px;
+    }
+    @media (max-width: 980px){ .quizGrid{ grid-template-columns:1fr; } }
+
+    .q{
+      border:1px solid var(--stroke2);
+      background: rgba(10,14,20,.55);
+      border-radius: 16px;
+      padding: 12px;
+    }
+    .q h3{ margin:0 0 6px; font-size:13px; }
+    .q .muted{ margin-bottom:8px; }
+    .scoreRow{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+    }
+    .scoreBox{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      padding:10px 12px;
+      border-radius:16px;
+      border:1px solid var(--stroke2);
+      background: rgba(10,14,20,.58);
+      flex:1;
+      min-width: 240px;
+    }
+    .scoreNum{ font-size:20px; font-weight:900; }
+    .status{
+      font-size:12px;
+      padding:7px 12px;
+      border-radius:999px;
+      border:1px solid var(--stroke2);
+      background: rgba(10,14,20,.50);
+      white-space: nowrap;
+    }
+    .status.ok{ border-color: rgba(32,227,194,.35); color: rgba(145,255,234,.92); }
+    .status.warn{ border-color: rgba(255,204,0,.25); color: rgba(255,230,150,.92); }
+    .status.bad{ border-color: rgba(255,92,92,.25); color: rgba(255,170,170,.92); }
+
+    .footerFab{
+      position: fixed;
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: 18px;
+      width: 58px;
+      height: 58px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.12);
+      background:
+        radial-gradient(60% 60% at 30% 30%, rgba(255,255,255,.22), transparent 60%),
+        radial-gradient(70% 70% at 70% 70%, rgba(0,0,0,.20), transparent 60%),
+        linear-gradient(180deg, rgba(123,97,255,.85), rgba(90,169,255,.55));
+      box-shadow: 0 18px 60px rgba(123,97,255,.25);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      color: rgba(255,255,255,.95);
+      font-weight:900;
+      font-size: 18px;
+      z-index: 30;
+      cursor:pointer;
+      user-select:none;
+    }
+    .footerFab:hover{ filter: brightness(1.06); }
+
+    .hidden{ display:none !important; }
+  </style>
+</head>
+
+<body>
+  <div class="bg-word">Study Guide</div>
+
+  <header>
+    <div class="wrap">
+      <div>
+        <h1>PMR Study Guide — Learn the Game Before You Play It</h1>
+        <div class="sub">Progressive levels: 13 → 17 → 19 → 23 → 29 → 43. Same logic, deeper standards.</div>
+      </div>
+
+      <div class="row">
+        <div class="pill" id="modePill"><span class="dot blue"></span><span id="modeLabel">Level: 13</span></div>
+        <div class="pill"><span class="dot teal"></span><span id="progressLabel">Progress: 0 / 6</span></div>
+        <button class="ghost" id="toggleQuick">Quick Mode</button>
+        <button class="primary" id="resetAll">Reset</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="grid">
+      <!-- LEFT NAV / CONTROLS -->
+      <div class="card">
+        <div class="sectionTitle">
+          <h2>Choose your level</h2>
+          <span class="badge" id="ageBadge">13</span>
+        </div>
+
+        <div class="tabbar" id="tabs"></div>
+
+        <div class="divider"></div>
+
+        <div class="card2">
+          <div class="muted">This guide teaches you how to write:</div>
+          <ul>
+            <li><span class="kbd">Observation</span> (facts only)</li>
+            <li><span class="kbd">Mechanism</span> (why: incentives/constraints/risk/info)</li>
+            <li><span class="kbd">Model</span> (one sentence: X because Y, unless Z)</li>
+            <li><span class="kbd">Prediction</span> (can fail: number + timeframe + event)</li>
+            <li><span class="kbd">Intervention</span> (one lever you control)</li>
+            <li><span class="kbd">Metric</span> (leading indicator)</li>
+          </ul>
+
+          <div class="callout warn" style="margin-top:12px;">
+            <div style="font-weight:900; margin-bottom:6px;">Non-negotiable rule</div>
+            <div class="small">If it’s not in the evidence, it’s not a fact. You can still hypothesize it — but label it as hypothesis.</div>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="scoreRow">
+          <div class="scoreBox">
+            <div>
+              <div class="muted">Self-check score</div>
+              <div class="scoreNum" id="selfScore">—</div>
+            </div>
+            <div class="status" id="selfStatus">Not checked</div>
+          </div>
+          <button class="teal" id="runCheck">Run check</button>
+        </div>
+
+        <div class="muted" id="selfNotes" style="margin-top:10px;"></div>
+
+        <div class="divider"></div>
+
+        <div class="row">
+          <button class="ghost" id="markDone">Mark level done</button>
+          <button class="purple" id="nextLevel">Next level →</button>
+        </div>
+
+        <div class="chips" id="chips"></div>
+      </div>
+
+      <!-- RIGHT CONTENT -->
+      <div class="col">
+        <!-- CORE LESSON -->
+        <div class="card" id="lessonCard"></div>
+
+        <!-- PRACTICE -->
+        <div class="card">
+          <div class="sectionTitle">
+            <h2>Mini practice (no AI, just logic)</h2>
+            <span class="badge" id="practiceBadge">Two minutes</span>
+          </div>
+          <div class="muted">Write a tiny PMR using only the evidence below.</div>
+
+          <div class="divider"></div>
+
+          <div class="card2" id="practiceEvidence"></div>
+
+          <div class="divider"></div>
+
+          <div class="quizGrid">
+            <div class="q">
+              <h3>Observation</h3>
+              <div class="muted">Facts only. No “because”, no mind-reading.</div>
+              <textarea id="p_obs" placeholder="Example: 11 meetings booked, 2 move to stage 2."></textarea>
+            </div>
+            <div class="q">
+              <h3>Mechanism</h3>
+              <div class="muted">Incentives / constraints / risk / authority / latency.</div>
+              <textarea id="p_mech" placeholder="Example: no urgency forcing function → polite curiosity."></textarea>
+            </div>
+            <div class="q">
+              <h3>Model statement</h3>
+              <div class="muted">One sentence: X because Y, unless Z.</div>
+              <textarea id="p_model" placeholder="X happens because Y, unless Z."></textarea>
+            </div>
+            <div class="q">
+              <h3>Prediction</h3>
+              <div class="muted">Number + timeframe + measurable event.</div>
+              <textarea id="p_pred" placeholder="Next week, stage-2 progression will be &lt; 25% if no deadline is named."></textarea>
+            </div>
+            <div class="q">
+              <h3>Intervention</h3>
+              <div class="muted">One lever you control. Not 3 changes at once.</div>
+              <textarea id="p_interv" placeholder="Ask cost-of-delay in first 5 minutes; disqualify if none."></textarea>
+            </div>
+            <div class="q">
+              <h3>Metric</h3>
+              <div class="muted">Leading indicator. Not revenue/ARR.</div>
+              <textarea id="p_metric" placeholder="Stage-2 progression within 7 days; response latency after recap email."></textarea>
+            </div>
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="row" style="justify-content:space-between;">
+            <div class="muted" id="practiceHint">Tip: behavior beats words. Use velocity, progression, stakeholder involvement.</div>
+            <div class="row">
+              <button class="ghost" id="practiceRandom">Random evidence</button>
+              <button class="primary" id="practiceCheck">Check my PMR</button>
+              <button class="danger" id="practiceReset">Clear</button>
+            </div>
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="card2" id="practiceFeedback">
+            <div class="muted">No feedback yet.</div>
+          </div>
+        </div>
+
+        <!-- GLOSSARY -->
+        <div class="card">
+          <div class="sectionTitle">
+            <h2>Glossary (click to expand)</h2>
+            <span class="badge">Zero fluff</span>
+          </div>
+
+          <div class="col" style="margin-top:10px;">
+            <details>
+              <summary>Observation</summary>
+              <div class="content small">
+                Only things you can prove from evidence. Numbers, events, quotes, time gaps. No “because”. No “they were interested”.
+              </div>
+            </details>
+            <details>
+              <summary>Mechanism</summary>
+              <div class="content small">
+                The smallest cause that could generate the pattern. Think: incentives, constraints, authority gaps, risk avoidance, information asymmetry, latency, bottlenecks.
+              </div>
+            </details>
+            <details>
+              <summary>Model statement</summary>
+              <div class="content small">
+                One sentence that predicts. The format forces discipline: <span class="mono">X happens because Y, unless Z.</span>
+              </div>
+            </details>
+            <details>
+              <summary>Prediction</summary>
+              <div class="content small">
+                If you can’t be wrong, you didn’t predict. Add a number, timeframe, and measurable event.
+              </div>
+            </details>
+            <details>
+              <summary>Intervention</summary>
+              <div class="content small">
+                One controlled change. If you change multiple things, you learn nothing. One lever. One week.
+              </div>
+            </details>
+            <details>
+              <summary>Leading metric</summary>
+              <div class="content small">
+                Earliest signal that moves first (e.g., stage-2 progression within 7 days, response latency, stakeholder introduced by call #2).
+              </div>
+            </details>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div class="footerFab" id="fab" title="Jump to top">TOP</div>
+
+<script>
+/* -----------------------------
+   Study content by “age level”
+   ----------------------------- */
+
+const LEVELS = [
+  {
+    age: 13,
+    label: "13",
+    dot: "blue",
+    title: "PMR is just a truth game",
+    chips: ["Keep it simple", "Facts vs guesses", "One change only"],
+    lesson: `
+      <div class="sectionTitle">
+        <h2>Level 13: Explain it like I’m new</h2>
+        <span class="badge">No fancy words</span>
+      </div>
+
+      <div class="muted">Goal: stop guessing and start testing.</div>
+      <div class="divider"></div>
+
+      <div class="card2">
+        <div style="font-weight:900; margin-bottom:6px;">The whole method in one sentence</div>
+        <div class="small">Write what happened (facts), guess why (mechanism), then test one change next week.</div>
+      </div>
+
+      <div class="divider"></div>
+
+      <details open>
+        <summary>Rule #1: Observation is facts only</summary>
+        <div class="content small">
+          Bad: “They weren’t serious.”<br/>
+          Good: “11 meetings booked. 2 progressed to stage 2.”<br/><br/>
+          If it’s not in evidence, you can’t call it a fact.
+        </div>
+      </details>
+
+      <details>
+        <summary>Rule #2: A mechanism is a “why” you can test</summary>
+        <div class="content small">
+          Mechanisms are not vibes. They’re simple forces like:
+          <ul>
+            <li>no urgency</li>
+            <li>wrong person has no authority</li>
+            <li>internal approvals are slow</li>
+            <li>people avoid risk</li>
+          </ul>
+        </div>
+      </details>
+
+      <details>
+        <summary>Rule #3: One change at a time</summary>
+        <div class="content small">
+          If you change 3 things, you won’t know what worked. Pick one lever you control.
+        </div>
+      </details>
+
+      <div class="callout warn">
+        <div style="font-weight:900; margin-bottom:6px;">Common fail</div>
+        <div class="small">Writing “because” in Observation. That’s cheating.</div>
+      </div>
+    `,
+    checklist: [
+      "I can write Observation with zero mind-reading.",
+      "I can describe one mechanism (not vibes).",
+      "I can write one test for next week."
+    ]
+  },
+  {
+    age: 17,
+    label: "17",
+    dot: "teal",
+    title: "You’re building a tiny prediction machine",
+    chips: ["Falsifiable", "Leading indicators", "Behavior > words"],
+    lesson: `
+      <div class="sectionTitle">
+        <h2>Level 17: Make it measurable</h2>
+        <span class="badge">Stop being vague</span>
+      </div>
+
+      <div class="muted">Goal: turn your model into something that can be wrong.</div>
+      <div class="divider"></div>
+
+      <div class="card2">
+        <div style="font-weight:900; margin-bottom:6px;">Prediction formula</div>
+        <div class="small mono">In [timeframe], [metric] will be [number/threshold] under [condition].</div>
+        <div class="small" style="margin-top:8px;">
+          Example: “Next week, stage-2 progression will be &lt; 25% when no external deadline is named.”
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <details open>
+        <summary>Leading metric vs lagging metric</summary>
+        <div class="content small">
+          Lagging metrics (bad for learning fast): revenue, ARR, closed deals this quarter.<br/>
+          Leading metrics (good): response latency, stage movement within 7 days, stakeholder introduced by call #2.
+        </div>
+      </details>
+
+      <details>
+        <summary>Behavior beats words</summary>
+        <div class="content small">
+          People lie with words. They tell the truth with actions:
+          <ul>
+            <li>Do they schedule a next step on the calendar?</li>
+            <li>Do they introduce stakeholders?</li>
+            <li>Do they reply fast?</li>
+          </ul>
+        </div>
+      </details>
+
+      <div class="callout">
+        <div style="font-weight:900; margin-bottom:6px;">Your job</div>
+        <div class="small">Stop writing stories. Write tests.</div>
+      </div>
+    `,
+    checklist: [
+      "My prediction includes a number + timeframe + measurable event.",
+      "My metric is leading (not revenue).",
+      "I use behavior signals, not vibes."
+    ]
+  },
+  {
+    age: 19,
+    label: "19",
+    dot: "purple",
+    title: "Mechanisms come from incentives + constraints",
+    chips: ["Incentives", "Constraints", "Authority", "Latency"],
+    lesson: `
+      <div class="sectionTitle">
+        <h2>Level 19: Mechanism discipline</h2>
+        <span class="badge">No “they’re flaky”</span>
+      </div>
+
+      <div class="muted">Goal: replace emotion-words with structural forces.</div>
+      <div class="divider"></div>
+
+      <div class="card2">
+        <div style="font-weight:900; margin-bottom:6px;">Mechanism buckets (use these)</div>
+        <ul>
+          <li><b>Incentives:</b> people optimize for what they’re rewarded for</li>
+          <li><b>Constraints:</b> a bottleneck caps throughput</li>
+          <li><b>Authority:</b> the “yes” person isn’t in the room</li>
+          <li><b>Risk:</b> fear of blame makes decisions stall</li>
+          <li><b>Latency:</b> internal delays kill external momentum</li>
+          <li><b>Info asymmetry:</b> someone has missing/hidden info</li>
+        </ul>
+      </div>
+
+      <div class="divider"></div>
+
+      <details open>
+        <summary>Good mechanism vs bad mechanism</summary>
+        <div class="content small">
+          Bad: “Prospects don’t care.” (mind-reading)<br/>
+          Good: “No forcing function, so curiosity doesn’t convert to action.”<br/><br/>
+          Bad: “AE follow-up sucks.” (blame)<br/>
+          Good: “Deals are single-threaded; no economic buyer; ‘yes’ can’t approve.”
+        </div>
+      </details>
+
+      <details>
+        <summary>Model statement must include an escape hatch (unless Z)</summary>
+        <div class="content small">
+          Reality has exceptions. “Unless Z” makes you specify the exception instead of pretending you’re certain.
+        </div>
+      </details>
+
+      <div class="callout warn">
+        <div style="font-weight:900; margin-bottom:6px;">If you can’t name the constraint…</div>
+        <div class="small">…you’ll do more activity and stay stuck.</div>
+      </div>
+    `,
+    checklist: [
+      "My mechanism names incentives/constraints/authority/risk/latency.",
+      "My model statement includes 'unless'.",
+      "I don’t blame people when the system explains it."
+    ]
+  },
+  {
+    age: 23,
+    label: "23",
+    dot: "blue",
+    title: "Think in systems, not tasks",
+    chips: ["Bottlenecks", "Feedback loops", "Single-threading"],
+    lesson: `
+      <div class="sectionTitle">
+        <h2>Level 23: Systems thinking</h2>
+        <span class="badge">Diagnose, don’t cope</span>
+      </div>
+
+      <div class="muted">Goal: stop treating every failure as a one-off. Find the repeating machine.</div>
+      <div class="divider"></div>
+
+      <details open>
+        <summary>Most problems are bottlenecks</summary>
+        <div class="content small">
+          Example: Doubling SDRs but revenue stays flat.<br/>
+          That usually means AE capacity or approvals are the constraint, not “SDRs need training”.
+        </div>
+      </details>
+
+      <details>
+        <summary>Single-threading is a silent killer</summary>
+        <div class="content small">
+          One enthusiastic champion is not a deal. If the economic buyer never shows up, the deal dies later.
+        </div>
+      </details>
+
+      <details>
+        <summary>Feedback loops</summary>
+        <div class="content small">
+          If you only look at lagging results, you react too late. Leading indicators create fast feedback, so you correct sooner.
+        </div>
+      </details>
+
+      <div class="callout">
+        <div style="font-weight:900; margin-bottom:6px;">Operator move</div>
+        <div class="small">Design your intervention to hit the bottleneck, not the surface symptom.</div>
+      </div>
+    `,
+    checklist: [
+      "I can name the likely bottleneck.",
+      "My intervention targets the bottleneck.",
+      "My metric detects movement early."
+    ]
+  },
+  {
+    age: 29,
+    label: "29",
+    dot: "teal",
+    title: "Signal vs noise, and the cost of wrong models",
+    chips: ["Confounds", "Segmentation", "Cohorts", "Narratives"],
+    lesson: `
+      <div class="sectionTitle">
+        <h2>Level 29: Data logic</h2>
+        <span class="badge">Stop getting lied to</span>
+      </div>
+
+      <div class="muted">Goal: avoid fake conclusions that feel smart.</div>
+      <div class="divider"></div>
+
+      <details open>
+        <summary>Aggregation hides truth</summary>
+        <div class="content small">
+          “Overall conversion is fine” can hide that one channel is rotting.<br/>
+          Fix: segment by source / persona / cohort. Compare like with like.
+        </div>
+      </details>
+
+      <details>
+        <summary>Correlation ≠ causation</summary>
+        <div class="content small">
+          “Deals with more touches close more” often means: good deals create more engagement.<br/>
+          Fix: control for deal quality, or run an intervention that changes touches.
+        </div>
+      </details>
+
+      <details>
+        <summary>Beware narrative substitution</summary>
+        <div class="content small">
+          When truth is uncomfortable, teams invent stories (“seasonality”) instead of testing.
+        </div>
+      </details>
+
+      <div class="callout warn">
+        <div style="font-weight:900; margin-bottom:6px;">Adult standard</div>
+        <div class="small">If you can’t specify what evidence would prove you wrong, you’re not doing PMR.</div>
+      </div>
+    `,
+    checklist: [
+      "I segment/cohort instead of trusting averages.",
+      "I avoid confounds and selection effects.",
+      "I challenge narratives with tests."
+    ]
+  },
+  {
+    age: 43,
+    label: "43",
+    dot: "purple",
+    title: "Judgment: models are assets; bad models are liabilities",
+    chips: ["Second-order effects", "Incentive design", "Capital allocation mindset"],
+    lesson: `
+      <div class="sectionTitle">
+        <h2>Level 43: Judgment and leverage</h2>
+        <span class="badge">Owner brain</span>
+      </div>
+
+      <div class="muted">Goal: use PMR to make decisions that scale and survive politics.</div>
+      <div class="divider"></div>
+
+      <details open>
+        <summary>Second-order thinking</summary>
+        <div class="content small">
+          Changing a metric changes behavior. Behavior changes the system. The system changes results.<br/>
+          Example: paying for “meetings booked” creates garbage pipeline at month-end.
+        </div>
+      </details>
+
+      <details>
+        <summary>Incentives beat intentions</summary>
+        <div class="content small">
+          Don’t blame people for doing what the system rewards. Fix the reward function or add quality gates.
+        </div>
+      </details>
+
+      <details>
+        <summary>Models compound</summary>
+        <div class="content small">
+          A tested model is portable. It travels across jobs, teams, and markets. Untested beliefs are expensive delusions.
+        </div>
+      </details>
+
+      <div class="callout">
+        <div style="font-weight:900; margin-bottom:6px;">The standard</div>
+        <div class="small">You don’t “have opinions.” You have models with predictions, interventions, and review.</div>
+      </div>
+
+      <div class="callout bad">
+        <div style="font-weight:900; margin-bottom:6px;">If you skip the review…</div>
+        <div class="small">…you’re collecting trivia, not building judgment.</div>
+      </div>
+    `,
+    checklist: [
+      "I anticipate second-order effects of incentives.",
+      "I design tests that survive politics (facts, not blame).",
+      "I treat models as assets: build, test, kill, refine."
+    ]
+  }
+];
+
+/* -----------------------------
+   Practice evidence bank
+   (simple, portable; no dependency on your trainer code)
+   ----------------------------- */
+const PRACTICE_EVIDENCE_BANK = [
+  {
+    id: "P1",
+    title: "High activity, low progression",
+    evidence: [
+      "120 outbound emails/week",
+      "18 replies",
+      "11 meetings booked",
+      "2 move to stage 2",
+      "Prospects often say: “Sounds interesting, send info”"
+    ]
+  },
+  {
+    id: "P2",
+    title: "Demo heavy, close light",
+    evidence: [
+      "SDRs book high-quality demos",
+      "Demos run full 45 minutes",
+      "Next steps often “internal discussion”",
+      "No stakeholder mapping documented"
+    ]
+  },
+  {
+    id: "P3",
+    title: "Approval black hole",
+    evidence: [
+      "Non-standard pricing requires VP approval",
+      "Approval SLA = “a few days”",
+      "Deals stall during approval",
+      "Prospects re-evaluate or ghost"
+    ]
+  },
+  {
+    id: "P4",
+    title: "Vanity metric trap",
+    evidence: [
+      "Email open rates up 15%",
+      "Reply rates flat",
+      "Meetings booked unchanged",
+      "Copy rewritten to be more engaging"
+    ]
+  },
+  {
+    id: "P5",
+    title: "Correlation trap",
+    evidence: [
+      "Deals with more calls close more often",
+      "Strong deals have more engagement",
+      "No control for deal quality",
+      "Management pushes more touches"
+    ]
+  },
+  {
+    id: "P6",
+    title: "End-of-month pipeline garbage",
+    evidence: [
+      "Meetings spike last 5 days of month",
+      "AE conversion drops 40% for those meetings",
+      "SDR quota = meetings booked",
+      "No penalty for low-quality handoffs"
+    ]
+  }
+];
+
+/* -----------------------------
+   Self-check: deterministic “rubric-ish” (lightweight)
+   (this is a guide, not the trainer grader)
+   ----------------------------- */
+const LEX = {
+  mindReading: ["interested","serious","lazy","cheap","scared","convinced","likes","hates","doesn't care","dont care","careless","flaky"],
+  causal: ["because","therefore","due to","this caused","caused by","as a result"],
+  vague: ["usually","often","seems","probably","maybe","kind of","sort of","somewhat"],
+  lagging: ["closed revenue","quarter","q1","q2","q3","q4","arr","bookings"],
+};
+
+function lower(s){ return (s||"").toLowerCase(); }
+function findHits(text, list){
+  const t = lower(text);
+  const hits = [];
+  for(const w of list){
+    if(t.indexOf(w) !== -1) hits.push(w);
+  }
+  return hits;
+}
+function hasNumber(text){ return /\d/.test(text||""); }
+function containsAny(text, list){
+  const t = lower(text);
+  return list.some(x => t.includes(x));
+}
+
+function quickCheck(sub){
+  const tags = [];
+
+  const obsMR = findHits(sub.obs, LEX.mindReading);
+  const obsCausal = findHits(sub.obs, LEX.causal);
+
+  if(obsMR.length) tags.push({field:"Observation", type:"bad", msg:`Mind-reading words: ${obsMR.join(", ")}`});
+  if(obsCausal.length) tags.push({field:"Observation", type:"bad", msg:`Causality in Observation: ${obsCausal.join(", ")}`});
+
+  const predVague = findHits(sub.pred, LEX.vague);
+  if(!hasNumber(sub.pred)) tags.push({field:"Prediction", type:"bad", msg:"No number in prediction (can’t fail)."});
+  if(predVague.length) tags.push({field:"Prediction", type:"warn", msg:`Vague words: ${predVague.join(", ")}`});
+  if(!containsAny(sub.pred, ["next week","this week","within","in ","by "])) tags.push({field:"Prediction", type:"warn", msg:"No timeframe signal."});
+
+  const metricLag = findHits(sub.metric, LEX.lagging);
+  if(metricLag.length) tags.push({field:"Metric", type:"bad", msg:`Lagging metric words: ${metricLag.join(", ")}`});
+
+  const intervAndCount = (lower(sub.interv).match(/\band\b/g)||[]).length;
+  if(intervAndCount >= 2 || lower(sub.interv).includes("plus")){
+    tags.push({field:"Intervention", type:"bad", msg:"Multiple changes in intervention. Pick ONE lever."});
+  }
+
+  // Score (0-10, blunt)
+  let score = 10;
+  tags.forEach(t => score -= (t.type === "bad" ? 2 : 1));
+  score = Math.max(0, Math.min(10, score));
+
+  const status =
+    score >= 8 && !tags.some(t=>t.type==="bad") ? {text:"Solid", cls:"ok"} :
+    score >= 6 ? {text:"Meh", cls:"warn"} :
+    {text:"Broken", cls:"bad"};
+
+  return { score, status, tags };
+}
+
+/* -----------------------------
+   UI state
+   ----------------------------- */
+let idx = 0;                 // current level index
+let quickMode = false;       // collapses some content
+let done = new Set();        // completed levels (localStorage)
+let practice = PRACTICE_EVIDENCE_BANK[0];
+
+const els = {
+  tabs: document.getElementById("tabs"),
+  lessonCard: document.getElementById("lessonCard"),
+  ageBadge: document.getElementById("ageBadge"),
+  modePill: document.getElementById("modePill"),
+  modeLabel: document.getElementById("modeLabel"),
+  progressLabel: document.getElementById("progressLabel"),
+  chips: document.getElementById("chips"),
+  toggleQuick: document.getElementById("toggleQuick"),
+  resetAll: document.getElementById("resetAll"),
+  markDone: document.getElementById("markDone"),
+  nextLevel: document.getElementById("nextLevel"),
+  selfScore: document.getElementById("selfScore"),
+  selfStatus: document.getElementById("selfStatus"),
+  selfNotes: document.getElementById("selfNotes"),
+  runCheck: document.getElementById("runCheck"),
+  fab: document.getElementById("fab"),
+
+  // practice
+  practiceEvidence: document.getElementById("practiceEvidence"),
+  practiceRandom: document.getElementById("practiceRandom"),
+  practiceCheck: document.getElementById("practiceCheck"),
+  practiceReset: document.getElementById("practiceReset"),
+  practiceFeedback: document.getElementById("practiceFeedback"),
+  practiceBadge: document.getElementById("practiceBadge"),
+  practiceHint: document.getElementById("practiceHint"),
+
+  p_obs: document.getElementById("p_obs"),
+  p_mech: document.getElementById("p_mech"),
+  p_model: document.getElementById("p_model"),
+  p_pred: document.getElementById("p_pred"),
+  p_interv: document.getElementById("p_interv"),
+  p_metric: document.getElementById("p_metric"),
+};
+
+function save(){
+  localStorage.setItem("pmr_study_done", JSON.stringify([...done]));
+  localStorage.setItem("pmr_study_idx", String(idx));
+  localStorage.setItem("pmr_study_quick", quickMode ? "1" : "0");
+}
+function load(){
+  try{
+    const d = JSON.parse(localStorage.getItem("pmr_study_done")||"[]");
+    done = new Set(d);
+  }catch{}
+  const sIdx = parseInt(localStorage.getItem("pmr_study_idx")||"0",10);
+  if(!Number.isNaN(sIdx)) idx = Math.max(0, Math.min(LEVELS.length-1, sIdx));
+  quickMode = localStorage.getItem("pmr_study_quick")==="1";
+}
+
+function setPill(level){
+  const dot = els.modePill.querySelector(".dot");
+  dot.className = "dot " + level.dot;
+  els.modeLabel.textContent = `Level: ${level.label}`;
+  els.ageBadge.textContent = String(level.age);
+  els.progressLabel.textContent = `Progress: ${done.size} / ${LEVELS.length}`;
+}
+
+function renderTabs(){
+  els.tabs.innerHTML = "";
+  LEVELS.forEach((l, i)=>{
+    const el = document.createElement("div");
+    el.className = "tab " + (i===idx ? "active" : "");
+    const isDone = done.has(String(l.age));
+    el.textContent = `${l.age}${isDone ? " ✓" : ""}`;
+    el.addEventListener("click", ()=>{
+      idx = i;
+      render();
+      save();
+    });
+    els.tabs.appendChild(el);
+  });
+}
+
+function renderChips(level){
+  els.chips.innerHTML = "";
+  const mk = (t, cls="")=>{
+    const d = document.createElement("div");
+    d.className = "chip " + cls;
+    d.textContent = t;
+    els.chips.appendChild(d);
+  };
+  level.chips.forEach(c => mk(c, "ai"));
+  mk(`Done: ${done.size}/${LEVELS.length}`, done.size===LEVELS.length ? "ok" : "warn");
+  mk(quickMode ? "Quick Mode" : "Full Mode", quickMode ? "ok" : "warn");
+}
+
+function renderLesson(level){
+  const wrap = document.createElement("div");
+  wrap.innerHTML = level.lesson;
+
+  if(quickMode){
+    // in quick mode: collapse all details except those marked open
+    wrap.querySelectorAll("details:not([open])").forEach(d => d.classList.add("hidden"));
+    wrap.querySelectorAll(".callout.bad").forEach(d => d.classList.add("hidden"));
+  }
+
+  // add checklist as a final block
+  const check = document.createElement("div");
+  check.className = "card2";
+  check.style.marginTop = "12px";
+  check.innerHTML = `
+    <div style="font-weight:900; margin-bottom:6px;">Checklist for this level</div>
+    <ul>${level.checklist.map(x=>`<li>${x}</li>`).join("")}</ul>
+    <div class="muted" style="margin-top:8px;">If you can’t pass this checklist, you’ll struggle in the trainer. Fix it here, not later.</div>
+  `;
+  wrap.appendChild(check);
+
+  els.lessonCard.innerHTML = "";
+  els.lessonCard.appendChild(wrap);
+}
+
+function pickPractice(){
+  practice = PRACTICE_EVIDENCE_BANK[Math.floor(Math.random()*PRACTICE_EVIDENCE_BANK.length)];
+}
+function renderPractice(){
+  els.practiceBadge.textContent = practice.title;
+  els.practiceEvidence.innerHTML = `
+    <div style="font-weight:900; margin-bottom:6px;">Evidence</div>
+    <ul>${practice.evidence.map(x=>`<li>${escapeHtml(x)}</li>`).join("")}</ul>
+    <div class="muted" style="margin-top:8px;">Write PMR using only these facts.</div>
+  `;
+  els.practiceFeedback.innerHTML = `<div class="muted">No feedback yet.</div>`;
+}
+
+function escapeHtml(s){
+  return (s||"")
+    .replaceAll("&","&amp;")
+    .replaceAll("<","&lt;")
+    .replaceAll(">","&gt;");
+}
+
+function render(){
+  const level = LEVELS[idx];
+  setPill(level);
+  renderTabs();
+  renderChips(level);
+  renderLesson(level);
+  renderPractice();
+  // reset self-check UI
+  els.selfScore.textContent = "—";
+  els.selfStatus.textContent = "Not checked";
+  els.selfStatus.className = "status";
+  els.selfNotes.textContent = "";
+}
+
+function resetEverything(){
+  done = new Set();
+  idx = 0;
+  quickMode = false;
+  // clear practice inputs
+  [els.p_obs,els.p_mech,els.p_model,els.p_pred,els.p_interv,els.p_metric].forEach(x=>x.value="");
+  localStorage.removeItem("pmr_study_done");
+  localStorage.removeItem("pmr_study_idx");
+  localStorage.removeItem("pmr_study_quick");
+  pickPractice();
+  render();
+}
+
+function runSelfCheck(){
+  const sub = {
+    obs: els.p_obs.value,
+    pred: els.p_pred.value,
+    metric: els.p_metric.value,
+    interv: els.p_interv.value
+  };
+  const out = quickCheck(sub);
+  els.selfScore.textContent = `${out.score} / 10`;
+  els.selfStatus.textContent = out.status.text;
+  els.selfStatus.className = "status " + out.status.cls;
+
+  if(!out.tags.length){
+    els.selfNotes.textContent = "No obvious rubric violations detected. Still check: is your mechanism actually the simplest one?";
+    return;
+  }
+
+  els.selfNotes.innerHTML = `
+    <div class="muted" style="margin-bottom:6px;">Issues found:</div>
+    <ul>${out.tags.map(t=>{
+      const cls = t.type === "bad" ? "bad" : "warn";
+      return `<li><span class="chip ${cls}">${escapeHtml(t.field)}</span> ${escapeHtml(t.msg)}</li>`;
+    }).join("")}</ul>
+  `;
+}
+
+function checkPractice(){
+  const sub = {
+    obs: els.p_obs.value.trim(),
+    mech: els.p_mech.value.trim(),
+    model: els.p_model.value.trim(),
+    pred: els.p_pred.value.trim(),
+    interv: els.p_interv.value.trim(),
+    metric: els.p_metric.value.trim(),
+  };
+
+  // brutal, simple feedback:
+  const issues = [];
+  const wins = [];
+
+  // Observation
+  const obsMR = findHits(sub.obs, LEX.mindReading);
+  const obsCausal = findHits(sub.obs, LEX.causal);
+  if(!sub.obs) issues.push("Observation is empty. Write the evidence as bullet facts.");
+  if(obsMR.length) issues.push(`Observation mind-reads: ${obsMR.join(", ")}. Replace with actions/numbers.`);
+  if(obsCausal.length) issues.push(`Observation contains causality: ${obsCausal.join(", ")}. Remove it.`);
+  if(sub.obs && !obsMR.length && !obsCausal.length) wins.push("Observation: clean (facts-only).");
+
+  // Mechanism
+  const mechGoodSignals = ["incentive","quota","comp","constraint","bottleneck","authority","economic buyer","finance","risk","latency","approval","information asymmetry","confound","selection","distribution","denominator","mix shift","cohort","stakeholder"];
+  const mechCount = mechGoodSignals.filter(x=>lower(sub.mech).includes(x)).length;
+  if(!sub.mech) issues.push("Mechanism is empty. Name a force: incentives/constraints/authority/risk/latency.");
+  else if(mechCount === 0) issues.push("Mechanism sounds like a story. Use structural words (authority, constraint, risk, latency, incentive).");
+  else wins.push("Mechanism: mentions structural forces (good).");
+
+  // Model statement
+  if(!sub.model) issues.push("Model statement is empty. Write: X happens because Y, unless Z.");
+  else{
+    const m = lower(sub.model);
+    if(!m.includes("unless")) issues.push("Model statement missing 'unless'. Add the exception.");
+    if(!m.includes("because") && !m.includes("when")) issues.push("Model statement missing a clear causal structure. Use 'because' or 'when'.");
+    if(sub.model.split(/[.!?]\s+/).filter(x=>x.trim()).length > 1) issues.push("Model statement is more than one sentence. Compress.");
+    if(issues.filter(x=>x.toLowerCase().includes("model")).length===0) wins.push("Model: compressed (good).");
+  }
+
+  // Prediction
+  if(!sub.pred) issues.push("Prediction is empty. Add timeframe + number + measurable event.");
+  else{
+    if(!hasNumber(sub.pred)) issues.push("Prediction has no number. Add a threshold (% or count).");
+    if(!containsAny(sub.pred, ["next week","this week","within","in ","by "])) issues.push("Prediction has no timeframe.");
+    if(findHits(sub.pred, LEX.vague).length) issues.push("Prediction is vague. Remove 'probably/maybe/often'.");
+    if(issues.filter(x=>x.toLowerCase().includes("prediction")).length===0) wins.push("Prediction: falsifiable (good).");
+  }
+
+  // Intervention
+  const ands = (lower(sub.interv).match(/\band\b/g)||[]).length;
+  if(!sub.interv) issues.push("Intervention is empty. Pick ONE lever you control.");
+  else{
+    if(ands >= 2 || lower(sub.interv).includes("plus")) issues.push("Intervention changes too many things. One lever only.");
+    if(issues.filter(x=>x.toLowerCase().includes("intervention")).length===0) wins.push("Intervention: single lever (good).");
+  }
+
+  // Metric
+  if(!sub.metric) issues.push("Metric is empty. Choose the earliest signal that moves first.");
+  else{
+    const lag = findHits(sub.metric, LEX.lagging);
+    if(lag.length) issues.push(`Metric is lagging (${lag.join(", ")}). Use leading indicators (velocity, stage movement, response latency).`);
+    if(issues.filter(x=>x.toLowerCase().includes("metric")).length===0) wins.push("Metric: likely leading (good).");
+  }
+
+  const pass = issues.length === 0;
+
+  els.practiceFeedback.innerHTML = `
+    <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;">
+      <div style="font-weight:900;">${pass ? "Looks usable" : "Not usable yet"}</div>
+      <span class="status ${pass ? "ok" : "bad"}">${pass ? "PASS (self-check)" : "FAIL (self-check)"}</span>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="two-col" style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+      <div class="card2" style="background: rgba(10,14,20,.45);">
+        <div class="muted" style="font-weight:900; margin-bottom:6px;">✅ What’s good</div>
+        <ul>${wins.length ? wins.map(x=>`<li>${escapeHtml(x)}</li>`).join("") : "<li class='muted'>Nothing yet.</li>"}</ul>
+      </div>
+      <div class="card2" style="background: rgba(10,14,20,.45);">
+        <div class="muted" style="font-weight:900; margin-bottom:6px;">❌ What to fix</div>
+        <ul>${issues.length ? issues.map(x=>`<li>${escapeHtml(x)}</li>`).join("") : "<li class='muted'>No issues detected.</li>"}</ul>
+      </div>
+    </div>
+
+    <div class="callout ${pass ? "" : "warn"}" style="margin-top:12px;">
+      <div style="font-weight:900; margin-bottom:6px;">One rule to follow next</div>
+      <div class="small">${pass
+        ? "Now you’re ready for the trainer’s stricter grading: keep observation pure and make predictions numeric."
+        : "Fix ONE issue at a time. Start with Observation purity (no mind-reading, no because), then Prediction (number + timeframe)."
+      }</div>
+    </div>
+  `;
+
+  // Update header self-check too (quick glance)
+  runSelfCheck();
+}
+
+/* -----------------------------
+   Events
+   ----------------------------- */
+els.toggleQuick.addEventListener("click", ()=>{
+  quickMode = !quickMode;
+  els.toggleQuick.textContent = quickMode ? "Full Mode" : "Quick Mode";
+  render();
+  save();
+});
+
+els.resetAll.addEventListener("click", resetEverything);
+
+els.markDone.addEventListener("click", ()=>{
+  const age = String(LEVELS[idx].age);
+  if(done.has(age)) done.delete(age);
+  else done.add(age);
+  render();
+  save();
+});
+
+els.nextLevel.addEventListener("click", ()=>{
+  idx = Math.min(LEVELS.length - 1, idx + 1);
+  render();
+  save();
+});
+
+els.runCheck.addEventListener("click", runSelfCheck);
+
+els.practiceRandom.addEventListener("click", ()=>{
+  pickPractice();
+  renderPractice();
+});
+
+els.practiceReset.addEventListener("click", ()=>{
+  [els.p_obs,els.p_mech,els.p_model,els.p_pred,els.p_interv,els.p_metric].forEach(x=>x.value="");
+  els.practiceFeedback.innerHTML = `<div class="muted">Cleared.</div>`;
+  runSelfCheck();
+});
+
+els.practiceCheck.addEventListener("click", checkPractice);
+
+els.fab.addEventListener("click", ()=>{
+  window.scrollTo({ top: 0, behavior: "smooth" });
+});
+
+/* -----------------------------
+   Init
+   ----------------------------- */
+(function init(){
+  load();
+  // ensure button label reflects mode
+  els.toggleQuick.textContent = quickMode ? "Full Mode" : "Quick Mode";
+  pickPractice();
+  render();
+  save();
+})();
+</script>
+</body>
+</html>
